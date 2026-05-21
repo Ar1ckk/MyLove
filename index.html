@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Открытка с сердечком</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            padding: 20px;
+        }
+
+        /* Конверт / открытка (закрытое состояние) */
+        .card {
+            background: white;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-align: center;
+            padding: 30px 20px 40px;
+        }
+
+        /* Сердце-кнопка */
+        .heart-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .heart-btn:hover {
+            transform: scale(1.05);
+        }
+        .heart-svg {
+            width: 100px;
+            height: 100px;
+            fill: #ff4d6d;
+            transition: 0.2s;
+        }
+        .heart-text {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ff1e4d;
+            background: #ffe3e8;
+            padding: 8px 20px;
+            border-radius: 60px;
+            letter-spacing: 2px;
+        }
+
+        /* Внутреннее содержание (раскрытая открытка) */
+        .content {
+            display: none;
+            padding: 10px 5px 25px;
+        }
+
+        /* Когда открытка открыта — скрываем сердце-кнопку, показываем контент */
+        .card.open .heart-btn {
+            display: none;
+        }
+        .card.open .content {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        /* Стили внутри открытки */
+        .photo {
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .message {
+            background: #fff5f7;
+            border-radius: 35px;
+            padding: 22px 20px;
+            text-align: left;
+            line-height: 1.55;
+            font-size: 1rem;
+            color: #2c1810;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+        .message p {
+            margin-bottom: 14px;
+        }
+        .heart-emoji {
+            font-size: 1.3rem;
+            display: inline-block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптация */
+        @media (max-width: 550px) {
+            .card {
+                max-width: 95%;
+                padding: 20px 15px 30px;
+            }
+            .message {
+                font-size: 0.9rem;
+                padding: 18px;
+            }
+            .heart-svg {
+                width: 75px;
+                height: 75px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card" id="greetingCard">
+    <!-- Кнопка-сердце с надписью "открой меня" -->
+    <button class="heart-btn" id="openBtn">
+        <svg class="heart-svg" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="heart-text">✨ открой меня ✨</span>
+    </button>
+
+    <!-- Скрытая часть, которая раскроется -->
+    <div class="content">
+        <div class="photo">
+            <!--
+                ★★★ ВАЖНО: замени 'myphoto.jpg' на имя твоего реального файла ★★★
+                Фото положи в ту же папку, что и index.html.
+                Если хочешь пример картинки из интернета — раскомментируй строку ниже,
+                и закомментируй строку с 'myphoto.jpg'
+            -->
+            <img src="63ea0299-0033-42d5-8134-c6b21b1c5664.jpg" alt="Моё фото" id="userPhoto">
+            <!-- <img src="https://picsum.photos/id/20/500/350" alt="пример фото"> -->
+        </div>
+        <div class="message">
+            <p>Ты мне очень нравишься, и это главное для меня.</p>
+            <p>Я очень ценю твои переживания о моих чувствах. Но больше всего я хочу, чтобы ты была счастлива, всегда улыбалась и ни о чём не переживала.</p>
+            <p>Я всё понимаю и не обижаюсь на то, что ты со мной не можешь быть 24/7, но я ценю и дорожу каждой минутой с тобой и каждым сообщением от тебя.</p>
+            <p>Мне очень приятно, что с каждым днём я узнаю о тебе больше, и ты сама со мной делишься своими мыслями и переживаниями. Для меня это очень важно.</p>
+            <p>Спасибо за то, что ты есть ❤️</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Находим карточку и кнопку
+    const card = document.getElementById('greetingCard');
+    const openButton = document.getElementById('openBtn');
+
+    // При клике на кнопку-сердце или на сам конверт (кроме случая, если уже открыто)
+    function openCard() {
+        card.classList.add('open');
+    }
+
+    // Вешаем обработчик на кнопку
+    openButton.addEventListener('click', openCard);
+
+    // Дополнительно: если кликнуть на фон карточки (но не на кнопку), тоже открывается
+    // (чтобы было удобнее, но без ошибок)
+    card.addEventListener('click', (e) => {
+        // Если кликнули именно по карточке, а не по внутренней кнопке (чтобы не сработало дважды)
+        if (e.target === card || card.contains(e.target) && !openButton.contains(e.target)) {
+            if (!card.classList.contains('open')) {
+                openCard();
+            }
+        }
+    });
+</script>
+</body>
+</html>
